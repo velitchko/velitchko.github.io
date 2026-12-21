@@ -31,8 +31,9 @@ To date I have sent hundreds of GDPR erasure requests to companies whose service
 > Person A: Please contact email/person B<br/>
 > Person B: Please contact email/person A
 
-A surprising number simply never replied, ignored me, or thought I forgot.
-I had to fill in so many captchas, I actually got to the advanced captcha stage.
+A surprising number simply never replied. Maybe they thought I'd forget.
+
+I had to fill in so many captchas that I actually got to the advanced captcha stage.
 
 One request has involved more than **37 emails**. Another has bounced between departments for weeks (*five to be precise*). Several companies pointed me toward forms that do not work, maybe never worked, and then asked me to use those same forms again. Others required me to repeatedly prove my identity just to delete an account I could no longer access because their own authentication systems were broken.
 
@@ -71,7 +72,9 @@ Some observations after only a few weeks:
 - Some companies never replied. Some listed email addresses bounced. Some ceased to exist. *RIP*
 - Others handled everything professionally within a single day. Praise where it is due.
 
-At the start I assumed going against the big companies was gonna be challenging, and to my surprise they had the most straight forward process and quickly resolved the requests. For data they were legally required to retain, they also gave clear explanations. The worst cases were often the smaller services or companies that seemed to have optimized account creation down to seconds and then never built a serious exit.
+I expected to spend most of my time chasing the big companies. Turns out they had the most straightforward process. They handled my requests quickly and, where they were legally required to keep some of the data, told me why.
+
+Some of the smaller services, on the other hand, had figured out how to get me signed up in seconds and seemingly never considered the possibility that I might want to leave.
 
 The funniest, in the bleak sense, was the automated "sad to see you go" email after a deletion request finally succeeded.
 
@@ -95,13 +98,11 @@ This became my motivation:
 
 GDPR gives me a mechanism to ask that question formally. Article 17 is useful because it turns "please delete my account" into a right that organizations have to handle; Article 12 says organizations generally have one month to respond.<sup>[1](#note-1)</sup> But the experience quickly stopped being only about legal compliance.
 
-The law is not the part that surprised me. The organizational reality did.
+Take the company that wants me to log in to verify my identity. Fair enough. Their login system no longer works. Who do I talk to now? The person who handles GDPR requests, the person responsible for authentication, or the person who keeps sending me the link to the login page?
 
-Deletion is a useful stress test because it touches parts of an organization that account creation can ignore: old authentication systems, support ownership, retention policies, legal obligations, and the question of who is actually responsible when a user wants to leave.
+I doubt there's a room full of super evil people hovering over a database determined to keep my data. My guess is that storage is cheap, the privacy page hasn't been touched in years and nobody has tried deleting an account since they replaced the login system.
 
-This is not really a story about super evil companies hovering over a database. It is more boring, and probably more common: technical debt, fragmented responsibility, cheap storage, abandoned privacy pages, and internal processes that were never tested from the perspective of departure.
-
-On the one side creating an account has been optimized because every additional click risks losing a potential user. However, on the other side deleting one's account often still feels like companies are doing you a favor (*which they are not*).
+When I sign up, every additional click is a potential reason to lose me. When I want to leave, it suddenly feels like they're doing me a favor (*which they are not*).
 
 ---
 
@@ -113,7 +114,7 @@ That is my definition of *digital sovereignty*. Not disappearing from the intern
 
 But just being more deliberate about the services I depend on, the accounts I leave behind, and the amount of trust I give to organizations that no longer provide me with value.
 
-The AI angle makes this harder to ignore. Data that used to be treated as exhaust now has new uses: training, profiling, personalization, risk scoring, recommendation, automation. A support conversation or abandoned profile may be useless to me, but that does not mean it has no value to someone else. So maybe the following tips based on my experience might be useful to you. These are some things you can actionably do today.
+And yes, there's an AI angle to this. I have very little use for an old support conversation. Somebody training a model to automate customer support might be quite interested in it. The same goes for abandoned profiles and all the data that can be used for profiling, personalization, risk scoring and recommendations.
 
 ---
 
@@ -137,15 +138,13 @@ Here is the checklist I would use now:
 - [ ] Replace one recurring service only if there is a better trade-off. Privacy Guides and EFF's Surveillance Self-Defense are useful starting points.<sup>[5](#note-5)</sup>
 - [ ] Before buying a new connected device or app, check whether someone has already reviewed its privacy behavior. Mozilla's *Privacy Not Included* is useful for that kind of first pass.<sup>[6](#note-6)</sup>
 
-The point is not to completely disappear and go off-grid. I still use cloud services and some proprietary software. I am trying to limit this and I will detail more of my experiences in the upcoming post.
+I still use cloud services and some proprietary software. I'm trying to cut down on both, although in some cases, well, the convenience is worth it.
 
-But the important thing is that **I want those choices to be choices**.
+**I want those choices to be choices.**
 
-For me, reclaiming my digital life starts there: with old accounts, broken deletion workflows, and the absurd realization that leaving the internet is often much harder than joining it.
+I can sign up for a service with a single click. How do you get from there to more than 37 emails over a deletion request?
 
-This is the first post in a series about how I approached that process. Account deletion is just the visible edge. From there the questions start multiplying: which apps do I trust, which services do I depend on, what is my operating system doing in the background, what should I replace, and what is worth keeping because convenience still matters.
-
-This is where the rabbit hole starts, and I am going down it piece by piece, writing up the route as I go.
+This is the first post in a series. In the next one I'll get into what sent me down this rabbit hole in the first place: what my operating system was doing in the background, which applications I trusted, and how many services I depended on without giving it much thought.
 
 ---
 
