@@ -17,7 +17,7 @@ Imagine this: a reviewer asks a follow-up question on your accepted paper.
 Straightforward stuff, re-run an experiment and confirm a number.  
 You open your project folder and spend the next three hours (or more) hunting down the right version of a dependency, an intermediate dataset that got overwritten somewhere along the way, and a hardcoded path to a directory that no longer exists.
 
-Hours maybe even days, for your own project 😬.
+Hours, maybe even days. For your *own* project 😬.
 
 ---
 
@@ -35,8 +35,9 @@ You spend a year building a system, running studies, writing and rewriting.
 The deadline approaches.  
 Reproducibility gets pushed to: *"I'll clean it up before I submit"*, and then the deadline hits, and it becomes: *"It kinda works, that's fine."*
 
-The method section is written that should be enough for people to reproduce this.  
-The code isn't provided or is in the same state as it was at 2am the night before submission, just trying to get it to work: hardcoded paths, undocumented preprocessing, a `final_final_v3` folder that makes sense only to you.
+You wrote the methods section. That should be enough for somebody to reproduce this, right?
+
+The code is either missing or in the same state you left it in at 2am the night before submission: hardcoded paths, undocumented preprocessing, a `final_final_v3` folder that makes sense only to you (for the time being).
 
 Then the paper gets reviewed, accepted, and published. Two years later, another fellow researcher finds it.  
 They're excited (*this is exactly what I need, someone already did the hard part*).  
@@ -47,7 +48,7 @@ Just a PDF and the quiet realization that they gotta start from scratch.
 
 Reviewers hit the same wall, just a bit earlier. The paper is promising. They want to verify something. *There's nothing to verify.*
 
-This is a **problem**, the cost of not doing it falls <mark>almost entirely on other people, just a bit later</mark>.
+Here's the **problem**. You saved yourself a few hours before the deadline. <mark>Somebody else gets to spend them later.</mark> Quite possibly several people, independently of each other.
 
 ---
 
@@ -64,11 +65,11 @@ But Haroz<sup>[3](#note-3)</sup> has data on the citation benefits of open shari
 > *Partial reproducibility is better than none.*  
 > *The judgment people fear rarely materializes.*
 
-The harder truth is that most of these barriers dissolve if you stop thinking about reproducibility as a cleanup task and start thinking about it as <mark>infrastructure you build from the beginning.</mark>
+Setting up a repository on day one obviously won't change your data license. It will, however, save you from trying to remember which of the three versions of your preprocessing script you ran six months ago. That's why I think of reproducibility as <mark>infrastructure you build from the beginning.</mark>
 
 ---
 
-Before getting precise about terms. *Because the community uses them loosely and it matters.* Here's how reproducibility and replicability differ:
+Before we go any further, here's what I mean by *reproducibility* and *replicability*. We tend to use the terms rather loosely.
 
 **Reproducibility** means: same data + same code → same results. You're giving someone the exact inputs to verify your exact outputs.  
 **Replicability** means: different data + same method → consistent findings. You're showing your approach generalizes beyond your specific dataset and conditions.<sup>[4](#note-4)</sup>
@@ -91,7 +92,7 @@ Retrofitting reproducibility after submission is genuinely miserable, I say this
 You're reconstructing decisions you made nine months ago, figuring out which version of the script actually produced Figure 4, hunting down a version of a dataset you thought you still had.  
 That process takes days and feels like archaeology.
 
-Building it in from the start takes hours across the lifespan of the project. You are pretty much spending a few minutes to initialize the repo, a few minutes when to freeze your dependencies, a few minutes each time you script a new figure. Yes, it adds up. BUT: Each of those small investments is cheap precisely because you're doing it when the context is fresh.
+Spread that same work over the project and you're looking at hours. A few minutes to initialize the repo, a few minutes to freeze your dependencies, a few minutes each time you script a new figure. Yes, it adds up. But at least when you're scripting Figure 4 you still remember how you generated Figure 4.
 
 It also quietly improves everything else: your code is cleaner because it has to run end-to-end, your figures are traceable, your analysis is auditable and reproducible.  
 
@@ -101,7 +102,7 @@ It also quietly improves everything else: your code is cleaner because it has to
 
 ### Version Control: The Non-Negotiable
 
-If you're not version-controlling your research, start there. Everything else builds ontop of this.
+If you're not version-controlling your research, start there. Everything else builds on top of this.
 
 <mark>Git</mark> is the standard. Think of your commit history as your lab notebook: record what changed, when, and if you write commit messages, why. The key habit is to commit when things work, not one giant dump at the end. Commit when an experiment runs cleanly. Commit when you add a figure. Commit when you fix a bug. Each commit is a checkpoint you can return to.
 
@@ -116,13 +117,15 @@ git tag -a v1.0 -m "Version used for EuroVIS 2026 submission"
 git push origin --tags
 ```
 
-Tag your submission version. When a reviewer asks about something six months later, you want to be able to check out exactly the state of the code that produced your results and not *guestimating* at what it was.
+Tag your submission version. When a reviewer asks about something six months later, you want to be able to check out exactly the state of the code that produced your results instead of *guesstimating* which version it was.
 
 ---
 
 ### The README.md (Yes, This One)
 
-Every repository needs a <mark>README.md</mark>. This shouldn't be a placeholder file (I've seen many of those). It shouldn't be a title and single line description either (Yes, I've also seen many of those). This should be an actual document that answers three questions: **what is this**, **how do I run it**, and **what does it produce**. The goal is that a stranger (perhaps reviewer), including future-you, can go from a fresh clone to a running system in under 10 minutes.
+Every repository needs a <mark>README.md</mark>. And no, the title of your paper followed by a single sentence copied from the abstract doesn't quite cut it (I've seen quite a few of those).
+
+**What is this?** **How do I run it?** And once I've run it, **what does it produce?** A complete stranger (a reviewer, for example, or you in six months) should be able to go from a fresh clone to a running system in under 10 minutes.
 
 ````markdown
 # [Project Title]
@@ -183,7 +186,7 @@ project/
 > [Your name] — [your@email.com]
 ````
 
-And anything else that might be useful, <mark>CONTRIBUTING.md</mark>: if you want people to build ontop and extend your work, <mark>LICENSE.md</mark> if you want specific license and usage terms. 
+Add a <mark>CONTRIBUTING.md</mark> if you'd like people to build on your work and a <mark>LICENSE.md</mark> to spell out the license and terms of use.
 
 ---
 
@@ -201,9 +204,9 @@ pip freeze > requirements.txt
 conda env export > environment.yml
 ```
 
-Commit that file  right after you ensure the code runs cleanly.
+Commit that file right after you ensure the code runs cleanly.
 
-For JavaScript, TypeScript, and Node projects, your `package-lock.json` already contains this information. BUT: a lot of people add this to `.gitignore` I assume because they don't understand its purpose. **Don't exclude this file**, the lockfile is <mark>what makes your dependencies reproducible.</mark>
+If you're using npm for a JavaScript, TypeScript or Node project, you already have the dependency versions in `package-lock.json`. And yet I keep seeing this file in `.gitignore`. **Don't exclude this file.** The whole point of the lockfile is to <mark>let somebody else install the same versions you did.</mark>
 
 ```bash
 # package-lock.json is already generated — commit it
@@ -212,7 +215,7 @@ git add package-lock.json
 
 For full environment isolation, Docker is the gold standard. It's a heavier setup, but once it exists, *"it works on my machine"* stops being a sentence you can use. Because with a proper Docker container your approach works in a defined, portable environment that reviewers can run, future collaborators can run, and future-you can run. 
 
-> And it isnt rocket surgery to setup either! (SEE BELOW)
+> And it isn't rocket surgery to set up either! (SEE BELOW)
 
 ```dockerfile
 # Specify the image you need!
@@ -245,9 +248,7 @@ docker run -it -v $(pwd)/output:/app/output myproject bash
 
 ### Map Figures to Commands
 
-One practice that pays off disproportionately: make every figure in your paper producible by running a single command.  
-This could be as easy to do as setting up individual python scripts for each figure.
-No need to run blocks in notebooks, to figure out which sequence to run them in, what parameters need adjustment, or how to export them manually.
+If I want to reproduce Figure 4, I'd much rather run `figure4.py` than figure out which cells in your notebook I need to run, in what order, which parameters to change and how to export the result. A separate Python script for each figure is often enough.
 Just one file, <mark>one command,</mark> one figure.
 
 ```bash
@@ -275,13 +276,13 @@ python scripts/figure4.py --output figures/figure4.pdf
 echo "Done. All figures in figures/"
 ```
 
-This trick pays off constantly and in unexpected ways:
+Now try running that command from a fresh clone. This is usually where you find out that:
 
-- You can't have a figure that "only works interactively".  
-- You can't have hardcoded paths.  
-- You can't have preprocessing steps that only live in your memory.  
-- Everything has to be encoded, executable, and recoverable.
-- Which means everything is reproducible.
+- The figure only works interactively because a variable is still sitting in memory.
+- You've hardcoded a path to your own machine.
+- You forgot to script a preprocessing step.
+
+A script doesn't magically make the figure reproducible. It does give you (and the reviewer) a very straightforward way of checking whether it is.
 
 ---
 
@@ -289,18 +290,15 @@ This trick pays off constantly and in unexpected ways:
 
 There's a newer challenge that I think the community <mark>hasn't critically figured out yet.</mark>
 
-A noticeable trend over the last few years is research done *with* LLMs. Specifically, using LLMs to do the qualitative analysis, related work and literature search, summarization and synthesis, interpretation of results, and just generally writing up **large** portions of the paper.
-I believe there are some serious ethical concerns and other discussion points to be made here, BUT: I want to talk about the reproducibility.
+I'm talking about research done *with* LLMs. We're using them for qualitative analysis, literature searches, summarizing and synthesizing related work, interpreting results and, in some cases, writing **large** portions of the paper. I have quite a few questions about the ethics of this, but for now let's stick to reproducibility.
 
-The problem is that things are developing rapidly.
-Ask a model to classify your open-ended survey responses today. Ask it again in six months.  
-The model has been updated, fine-tuned, adjusted and you just won't get the same results.  
+Ask a model to classify your open-ended survey responses today. Ask it again in six months. If the provider has updated or fine-tuned the model in the meantime, you may be running a different classifier without having changed a single line of your code.
 
 Papers that use LLMs this way often don't report which model was used, which version, with what prompt, at what temperature.  
 The result is a finding that cannot be verified and <mark>cannot be built upon.</mark><sup>[6](#note-6)</sup>
 So why would anyone trust this result?
 
-The minimum should be to treat any LMM-supported research and development like a dependency: version it, document the prompts, and archive the outputs.
+At a minimum, treat the LLM like any other dependency in your research. Record the version, document the prompts and archive the outputs.
 
 ```markdown
 ## LLM Usage
@@ -315,16 +313,13 @@ Note: Due to model updates, exact results may vary if reproduced
 at a later date. We provide all raw outputs in data/llm_outputs/.
 ```
 
-This is an emerging norm, and we should be the ones helping set it.
-The problem compounds over time if you let it — rather than retrofitting it a few years from now, there are steps we can take today to make this better.
+I can't guarantee that you'll still have access to that particular model in two years. I can at least show you the responses I used to arrive at the numbers in my paper.
 
 ---
 
 ### The Minimal Checklist
 
-For those who want something immediately actionable, here's the condensed version:
-
-A checklist of the <mark>minimum practices that actually make a difference</mark>:
+Here's the <mark>bare minimum</mark> I'd start with:
 
 **Before writing code:**
 - [ ] Create a Git repository and commit from day one
@@ -361,16 +356,11 @@ If you're going to be there, come by. If not, the repository will be there when 
 
 ---
 
-The README.md sitting at the top of your repository is a small file.
+Two years from now, somebody is going to open your repository because they want to reproduce Figure 4. Maybe it's a PhD student building on your work. Maybe it's a reviewer.
 
-It's also, somehow, one of the most important things you may write this year.  
-Write it for the person who needs it most: the researcher who finds your paper two years from now, gets excited, follows the link, and is met with a working system and reproducible results.
+Given how much time I've spent trying to reproduce my own figures, I wouldn't rule out the possibility that it's you.
 
-That researcher might be a PhD student building on your work.  
-It might be a reviewer.  
-It might be you, trying to remember what you did.
-
-Write it well. <mark>Write it first.</mark>
+Do yourself a favor. <mark>Write the README first.</mark>
 
 ---
 
