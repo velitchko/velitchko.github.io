@@ -27,7 +27,7 @@ The honest answer is that I never planned to "de-Google" my life, switch operati
 
 I was perfectly happy using mainstream software as long as it solved the problem I needed it to solve.
 
-What changed was my curiosity and led me to gain a new perspective on the topic.
+Then I got curious about what it was doing when I wasn't using it.
 
 ---
 
@@ -35,7 +35,7 @@ What changed was my curiosity and led me to gain a new perspective on the topic.
 
 For years, Windows was simply the operating system on my computer. I used it, updated it, occasionally complained about it, and otherwise treated most of what happened below the application layer as somebody else's problem.
 
-An accumulation of small moments made me increasingly curious about how little I actually understood about the machine and software I was using every day.
+It turns out I had quite a few questions for that somebody else.
 
 Why did shutting the computer down sometimes take surprisingly long? Why was there network activity during startup before I had even opened anything? Why did updates introduce new services or quietly change settings I had previously configured (*cough* Microsoft Edge *cough*)?
 
@@ -69,7 +69,7 @@ What about the browser and search engine?
 
 For a long time I used Google Search and Chrome because they were simply there. They worked, they were familiar, and changing them felt like one of those tasks that belongs in the same category as cleaning a drawer: probably useful, never urgent.
 
-But recently Google Search started feeling less like search and helpful information and more like bloat.
+At some point I found myself scrolling through Google Search looking for, well, the search results.
 
 Ads. AI-generated summaries. Sponsored results. Interface changes that made it just a little too easy to click the wrong thing because the "promoted" label was technically visible but practically missable.
 
@@ -89,7 +89,7 @@ Some extensions have become part of that baseline for me. They do different thin
 
 This was also when I learned more about browser and system fingerprinting: the quiet art of recognizing you even when you are not logged in and even when cookies are not the whole story. The EFF's Cover Your Tracks test is a useful and a pretty scary place to start if you want to see how distinctive your browser can be.<sup>[7](#note-7)</sup>
 
-I am not trying to instill a sense of panic into you (or myself for that matter). But a question eveyrone should ask themselves is:
+Before I send you (or myself, for that matter) into a panic, the question I'd start with is:
 
 > **What am I exposing by default, and do I actually want that?**
 
@@ -107,9 +107,9 @@ Arch, on the other hand, does not assume much. The system starts relatively smal
 
 More importantly, I could make the machine fit my workflow instead of reshaping my workflow around the machine. Desktop environment, window manager, services, packages, startup behavior, update cadence: all of it became something I could choose deliberately.
 
-That might not sound like a whole lot to a lot of people, but it changed my relationship with the machine. The operating system stopped being something I mostly tolerated and became something I could actually shape.
+And yes, this also means that when I find some obscure service running at startup, there's a pretty good chance I put it there myself.
 
-Moving to Linux did not suddenly make my computer "private." What it gave me was something I had not appreciated until then: inspectability and control.
+Moving to Linux didn't suddenly make my computer "private." I could, however, find out what was running, why it was running and whether I wanted to keep it that way.
 
 <mark>My machine finally felt mine.</mark>
 
@@ -133,11 +133,15 @@ I did not want to build my entire setup around assuming that every unexplained p
 
 That eventually led me to GrapheneOS.<sup>[11](#note-11)</sup>
 
-The awkward detail (and quite ironic one) is that GrapheneOS is officially supported on Pixel phones. Motorola support is planned for future 2027 flagships<sup>[16](#note-16)</sup> (fimgers crossed), which is promising, but it did not help my Nothing Phone. So I bought a Pixel, flashed GrapheneOS, and the whole process took about ten minutes.
+GrapheneOS is officially supported on Pixel phones. Motorola support is planned for the 2027 flagships<sup>[16](#note-16)</sup> (fingers crossed), which didn't do much for my Nothing Phone.
+
+So, in an attempt to reduce my dependence on Google, I went out and bought a Google Pixel.
+
+Flashing GrapheneOS took about ten minutes.
 
 I expected it to be fiddly but it was not.
 
-What appealed to me was not simply the label "privacy-focused Android." It was the way GrapheneOS approaches application sandboxing, permissions, exploit mitigation, and optional Google services. In particular, the ability to install Google Play as ordinary sandboxed application offered a much more practical middle ground than the usual framing of either accepting Google everywhere or removing it completely.
+What appealed to me was not simply the label "privacy-focused Android." It was the way GrapheneOS approaches application sandboxing, permissions, exploit mitigation, and optional Google services. In particular, the ability to install Google Play as ordinary sandboxed apps offered a much more practical middle ground than the usual framing of either accepting Google everywhere or removing it completely.
 
 The phone felt immediately clean in a way I did not quite expect. Not magical, not perfect, just lighter. As if fewer invisible agreements had been made on my behalf.
 
@@ -147,9 +151,7 @@ There are trade-offs, obviously. The one I am still getting used to is NFC payme
 
 There were also external nudges. The Keep Android Open campaign helped make the platform politics more visible<sup>[12](#note-12)</sup>, and a recent TechCrunch story about a border-search case involving a duress password was the kind of detail that made the security model feel less abstract.<sup>[13](#note-13)</sup>
 
-That specific detail was not decisive on its own, but it was simply the last straw. It was the moment where abstract concerns about control became reasons to understand the security model of the phone I carried.
-
-Again, the goal was not to reject technology. It was to regain some control over the terms under which I used it.
+I wouldn't switch phones over that story alone. It did, however, get me wondering how much I actually knew about the security model of the device I was using to log in to pretty much everything else.
 
 ---
 
@@ -161,7 +163,7 @@ Why did a simple application require an account? Why did a note-taking tool need
 
 At that point, I started thinking about what software I could start replacing to minimize side effects and dependencies.
 
-Sometimes the answer was open source. Sometimes it was a privacy-respecting commercial service. Sometimes I kept exactly what I was already using because the convenience was worth it. The important change was that the default choice no longer looked automatically as a default.
+Sometimes the answer was open source. Sometimes it was a privacy-respecting commercial service. Sometimes I kept exactly what I was already using because the convenience was worth it. At least now I could tell you why I kept it.
 
 This is also where projects such as Privacy Guides became genuinely useful to me.<sup>[14](#note-14)</sup> They provide starting points for browsers, communication tools, DNS, operating systems, authentication, storage, and other categories without pretending that one configuration fits everyone.
 
@@ -171,9 +173,9 @@ I increasingly found myself using those resources not as shopping lists, but as 
 
 ## Down The Rabbit Hole
 
-One question led to another, which led to another, and another... Looking back, none of these decisions happened as part of a grand plan. One question simply kept exposing another dependency I had never consciously considered.
+I'm fairly certain that had you asked me why Windows was taking so long to shut down, I wouldn't have expected us to end up discussing which navigation app I use on my phone.
 
-Questioning Windows led me to inspect the desktop. Inspecting the desktop made me think about my phone. Thinking about my phone led me to app permissions, background services, and vendor lock-in. From there it was only a small step toward looking at cloud storage, messaging platforms, authentication providers, password managers, browsers, navigation apps, and eventually self-hosted services.
+But once you start looking at app permissions and background services, you run into cloud storage, messaging, authentication providers, password managers, browsers, vendor lock-in and, eventually, self-hosting.
 
 Over time, I started replacing parts of my stack one application at a time. Not because I was trying to build some mythical "perfect privacy setup," but because each replacement addressed a concrete dependency I had already identified.
 
@@ -218,7 +220,7 @@ That includes open-source applications, privacy-preserving alternatives, self-ho
 
 The goal is not to convince anyone to reproduce my setup exactly. In fact, I would argue against doing that. Different threat models, workflows, technical abilities, and tolerances for inconvenience produce very different answers.
 
-What I hope to provide instead is a useful starting point for asking better questions about the technology we already use—and perhaps a few practical ways of changing the answers when they no longer feel right.
+For one, if you rely on Google Wallet to pay for things, I would probably have led with that detail about NFC payments.
 
 ---
 
