@@ -23,22 +23,20 @@ And because scientific reading is often skimming under time pressure, you should
 
 ### The Problem: Papers That Don't Respect Fatigue
 
-I've been reading a lot lately. By "a lot", I mean thousands of papers. Surveying the landscape, conducting literature reviews, trying to keep up with the field. And somewhere around paper 734, I had a realization:
+I've been reading a lot lately. By "a lot", I mean thousands of papers. Between literature reviews and trying to keep up with what everybody else is doing, somewhere around paper 734 it occurred to me that:
 
 **Most papers aren't designed to be read by tired people.**
 
-They assume infinite patience, linear attention, and unlimited cognitive bandwidth. They're written as if everyone will start at word one and dutifully march through to the acknowledgments.
+We write as if everybody starts with the first word of the abstract and works their way through to the acknowledgments. I don't even read my own papers that way when I come back to them six months later.
 
-*Spoiler alert: readers peel papers like onions. Most stop at the outer layer, some go deeper, and almost nobody reaches the core.*
-
-That's not how anyone actually reads. Not reviewers. Not researchers. Not even the authors themselves when they revisit their own work six months later.
+*Readers peel papers like onions. Most stop at the outer layer, some go deeper, and almost nobody reaches the core.*
 
 ---
 
 We skim. We scan. We jump to figures.  
 We read abstracts, glance at conclusions, and only dive deep when something hooks our interest.  
 
-Most papers still <mark>fight this reality</mark>. They are not designed around it.
+And then we sit down to write a paper and <mark>make the reader dig through half the paper</mark> to find out what we actually did.
 
 ---
 
@@ -70,13 +68,13 @@ Like peeling an onion, readers should be able to engage at three depths. And yes
 
 ### Standing on the Shoulders of Storytellers
 
-The onion paper synthesizes ideas from communication theory and narrative design that have been proven in other domains. Two frameworks in particular align beautifully with layered academic writing.
+And yes, I realize I'm hardly the first person to suggest putting the interesting bit at the beginning. There are two approaches from communication and storytelling I find particularly useful here.
 
 ---
 
 **The Minto Pyramid Principle** comes from Barbara Minto's work at McKinsey<sup>[2](#note-2)</sup>. She noticed consultants buried their conclusions in pages of analysis, forcing executives to excavate the key message. Her solution: flip the structure. Start with the answer, then support it with grouped arguments, then back those arguments with detailed data.
 
-Looks familiar? Yeah, it corresponds to the three layers: The **Claim** states the answer (your contribution). The **Grounding** groups the supporting logic (why your approach works). The **Details** provide the technical and evaluative evidence (enough to reproduce or extend it).
+Look familiar? Yeah, it corresponds to the three layers: The **Claim** states the answer (your contribution). The **Grounding** groups the supporting logic (why your approach works). The **Details** provide the technical and evaluative evidence (enough to reproduce or extend it).
 
 The pyramid principle emerged from business communication. Academic papers are structured arguments in a different format, and they benefit from the same hierarchy. Both need clear hierarchy, both respect limited attention, and both allow readers to stop at any depth.
 
@@ -84,7 +82,7 @@ Minto's key insight: readers shouldn't have to wait until the end to discover wh
 
 ---
 
-**The ABT Framework** adds narrative drive. Randy Olson, a marine biologist turned filmmaker<sup>[3](#note-3)</sup>, diagnosed a common scientific writing disease: the "and, and, and" pattern. Researchers pile facts without creating story arc. Context becomes a laundry list, methods become procedural catalogs, results become data dumps.
+**The ABT Framework** adds narrative drive. Randy Olson, a marine biologist turned filmmaker<sup>[3](#note-3)</sup>, diagnosed a common scientific writing disease: the "and, and, and" pattern. Researchers pile facts without creating a story arc. Context becomes a laundry list, methods become procedural catalogs, results become data dumps.
 
 His fix is deceptively simple: **And, But, Therefore.**
 
@@ -108,11 +106,11 @@ Olson warns that junior researchers fall into the "and" trap constantly, listing
 
 ### Thinking of Papers as Systems
 
-Here's the reframe: **think of your paper as a three-tier system you design and implement.** Just like building software or a visualization, you're designing a Claim (what readers see first), Grounding (how ideas connect and justify the claim), and Details (the technical specifics and evaluation). You're designing modules (self-contained sections), user flow (the path from curiosity to understanding), and progressive disclosure (revealing complexity only when sought).
+If you're more comfortable designing software than writing papers, **think of your paper as a three-tier system you design and implement.** The claim is your API. What can somebody learn from it without going through the entire implementation? The grounding explains how the pieces fit together and why. The details are there for whoever wants to reproduce the results or extend the work.
 
-This systems thinking aligns with Minto's pyramid, Olson's narrative structure, and layered information design. The Claim is your API: clean, clear, inviting. The Grounding is your logical flow: dependencies, justifications, connections. The Details are your technical and evaluative spec: reproducible, precise, complete.
+Take the example further down: *15% error reduction*. Compared to what? Why did you pick that baseline? What exactly did you measure and how would I rerun the experiment?
 
-The key principle: <mark>each layer should expand the previous one.</mark> The Claim previews what the Grounding explains. The Grounding justifies what the Details substantiate. No layer merely echoes another. Each layer adds a new dimension of understanding.
+That's what I mean by <mark>each layer should expand the previous one.</mark> If I get to the results and still don't know what you compared against, I've essentially read the same sentence in the abstract, the introduction and the results.
 
 ---
 
@@ -158,7 +156,7 @@ Here's how traditional paper sections map to the three-layer framework:
 
 ### Practical Editing Checklist
 
-Heres a checklist you can use to refactor your paper:
+Here's a checklist you can use to refactor your paper:
 
 *Claim Layer (L1):*
 - [ ] Can a colleague understand your contribution from just the title, abstract, and Figure 1?
@@ -192,23 +190,19 @@ Heres a checklist you can use to refactor your paper:
 
 Writing for the tired reader is <mark>a form of kindness</mark>.
 
-The tired reader is still curious, still intelligent, still engaged. They just need you to meet them where they are. Some need the **claim** (what you did). Some need the **grounding** (why it works). Some need the **details** (how to reproduce it).
+I might only have time for the **claim** when I'm going through the proceedings. If I'm writing the related work for my own paper, I'll probably spend a while on the **grounding**. If I'm trying to reproduce your results, you can be fairly certain I'll go looking for the **details**.
 
-Like a well-designed system, a good paper serves all three audiences. It gives each reader a natural stopping point.
+Same reader, same paper. Three very different reasons for opening the PDF.
 
 ---
 
 ### Takeaways (consider these)
 
-We spend months perfecting our ideas and implementations, but rarely design how they're read.  
-We optimize for publication and neglect understanding.  
-We write as if everyone has infinite time and energy.
+We spend months designing visualizations as **layered systems**, deciding what somebody should see first, what they can filter out and what they might want to inspect in more detail. How much time do we spend doing the same for the paper describing the visualization?
 
-Start thinking of papers the way we think of visualizations: as **layered systems** designed for human perception. Systems where complexity unfolds gracefully. Where hierarchy guides attention. Where clarity respects limited bandwidth.
+Try this before submitting. Send a colleague the title, the abstract and Figure 1. Give them five minutes and ask them to tell you what you did.
 
-Because at the end of the day, we're all tired readers sometimes. And we're all better off when papers are designed with a little care and that reality in mind.
-
-**Like an onion: layers that protect, preserve, and progressively reveal what matters most.** 
+**The difficult part is keeping your mouth shut for those five minutes.**
 
 <p align="left" style="font-size:1.1em; font-style:italic; color:#666;">Now all I gotta do is follow my own advice 🫣.</p>
 
