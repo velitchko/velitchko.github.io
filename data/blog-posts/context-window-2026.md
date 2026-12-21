@@ -32,7 +32,7 @@ The room nods. The speaker concedes. Everyone goes to lunch.
 
 The same hand will go up at the next conference, same line of questioning, same critiques.
 
-I end up usually wondering <mark>what they actually expect the presenter to do with this critique.</mark>
+I usually end up wondering <mark>what they actually expect the presenter to do with this critique.</mark>
 
 ---
 
@@ -40,7 +40,7 @@ I end up usually wondering <mark>what they actually expect the presenter to do w
 
 The blind spots are real, and worth talking about openly so we can better understand them.
 
-**Hallucinations** are documented and pretty trendy across social media where people post about made up references, data, arguments. 
+**Hallucinations** are well documented. Spend a few minutes on social media and you'll find plenty of examples of made-up references, data and arguments.
 
 Yes, models can generate plausible-sounding content that is factually wrong. They can also sound quite convincing and write these things up pretty confidently.<sup>[1](#note-1)</sup>
 
@@ -48,7 +48,7 @@ Yes, models can generate plausible-sounding content that is factually wrong. The
 
 **Bias** exists, flows from training data, from RLHF, from us, from decisions other people made. This is nothing new, we have been discussing this issue for what feels like an eternity.
 
-Yes, these are problems and they exist. But what do we do with them?
+So, we agree on the problems. What do we do about them?
 
 Well, the researchers who documented sycophancy weren't arguing we should stop using LLMs. They were doing what scientists do: characterizing a phenomenon so it can be understood, anticipated, and worked around. That's how science works. The Q&A crowd skipped the methods section (as one often does).
 
@@ -56,9 +56,7 @@ Well, the researchers who documented sycophancy weren't arguing we should stop u
 
 ### A Hammer Destroys If You Use It Wrong
 
-There's a framing that keeps coming to mind.
-
-A hammer, used incorrectly, will split and ruin a lot of material. Someone watching might reasonably conclude: hammers are imprecise, dangerous tools. That observation isn't wrong. But this line of reasoning is not healthy.
+If I manage to split a piece of wood with a hammer, you could argue that hammers are imprecise and dangerous. Fair enough. You might also want to know what I was trying to do with the hammer in the first place.
 
 <mark>Tools are intended to be used a certain way for a certain problem.</mark>
 
@@ -68,13 +66,15 @@ This is *garbage in, garbage out*, remember the saying?
 
 A principle older than neural networks by several decades. What's new is that the garbage can be very fluent and convincing, which makes it easy to blame the tool rather than examine the input or the approach.
 
-So, the complaints and critiques are usually something that is showing just one side of the interaction.
+I'd be quite interested in seeing the prompt that produced the answer we're all complaining about.
 
 ---
 
 ### The Context Window: What Does It Have in Common With You
 
-Every LLM operates within a context window: the finite amount of information it can actively hold and reason over at once. As the window fills, earlier content gets weighted differently — something to do with how attention works at scale, where content buried in the middle tends to get recalled least reliably.<sup>[5](#note-5)</sup> This is also called <mark>context rot</mark> and realizing this is instrumental. The model doesn't forget the way we do, things just degrade over time when you are delegating complex tasks.
+Every LLM has a finite context window. Now, say you give it a stack of papers and the answer to your question is in a paper somewhere in the middle. It all fits in the window. So far so good, right?
+
+Move that same paper to the beginning or the end and you may get a better answer. Models often have a harder time using information buried in the middle of a long input.<sup>[5](#note-5)</sup> That's one of the problems you run into with long contexts. The model doesn't forget the way we do, but as you keep adding material, performance can deteriorate (<mark>context rot</mark>).
 
 This is often presented as a fundamental flaw.
 
@@ -84,17 +84,17 @@ You also have a limited context window. In a long meeting, you lose track of wha
 
 Conceptually, we are not that different. Does that make us poor collaborators?
 
-This might sound absurd, because as humans we don't frame cognitive limitations as disqualifying. We build systems around them. We take notes, structure agendas, summarize before continuing. Empires have been built around databases, knowledge graphs, and complex systems. We manage these limitations.
+I'd be out of a job if remembering every paper I've ever read was a prerequisite for doing research. We take notes, structure meeting agendas, summarize where we left off and build databases and knowledge graphs to keep track of these things.
 
-The productive response to context rot in LLMs is exactly the same: <mark>structure the input, summarize intermediate states, keep the window purposeful.</mark> Same problem, same fix!
+With LLMs I do something similar. <mark>Summarize what we've figured out so far, keep the material relevant to the next task and leave out the rest.</mark>
 
 ---
 
 ### What Thinking Like a Senior Actually Means
 
-A lot of people treat LLMs the way a poor mentor would treat a junior researcher: hand them a vague task and evaluate the output, without ever communicating the constraints, the broader context, the dependencies, how successful execution looks like, or even the scope of the task.
+A lot of people treat LLMs the way a poor mentor would treat a junior researcher: hand them a vague task and evaluate the output, without ever communicating the constraints, the broader context, the dependencies, what a good result looks like, or even the scope of the task.
 
-But thats not a model problem, its a management one. If you managed a junior researcher that way, the gap in their output wouldn't be their problem. It would be yours.
+If I did that to a junior researcher and they came back with something completely different from what I had in mind, I'd have a hard time blaming them.
 
 What actually characterizes expert use of these tools, *and expert thinking in general*, is a set of things that have nothing to do with the model.
 
@@ -102,7 +102,7 @@ What actually characterizes expert use of these tools, *and expert thinking in g
 
 **Problem decomposition.** Breaking complex (and often vague) tasks into components with clear interfaces. Knowing which sub-problems are tractable and which require human judgment. Handing a model a well-decomposed problem is categorically different from handing it something unspecified and ambiguous.
 
-**Bounding and scoping.** Being explicit about what a good answer looks like, what a good solution is and what should and shouldn't be included is essential. Specifying what level of certainty is appropriate, what the blind spots are, thinking in edge cases are all important asepcts and this is what turns an open-ended generation task into something verifiable.
+**Bounding and scoping.** Say I ask for related work. Related to what, the method, the dataset or the application domain? Which papers do I already know about? How sure do I need to be that a paper belongs on the list, and what do we do with the borderline cases? I need to answer these questions before I can verify the result.
 
 These are things researchers spend years developing. And they are exactly the things that get <mark>delegated to the model</mark> by people who then complain the model doesn't think rigorously enough. So if you don't understand the problem, how can you explain it?
 
@@ -114,15 +114,17 @@ The collaboration works. But only if you do too.
 
 ### We've Been Here Before
 
-Cars killed people and they still do (well drivers technically). They also affect the air quality in cities, enabled sprawl, and fundamentally changed how humans relate to physical space.
+Cars killed people and they still do (well, drivers too). They've affected air quality in cities, enabled urban sprawl and changed how we get around.
 
-But our response wasn't to stop using cars. We implemented safeguards and guidelines, seatbelts, catalytic converters, emissions standards, electric vehicles. The critique got <mark>institutionalized into engineering</mark>. The people who understood the blind spots deeply were the ones who built the solutions.
+We didn't stop using cars. We introduced seatbelts, catalytic converters, emissions standards and, more recently, started switching to electric vehicles. At some point somebody had to take a fairly general criticism like *cars are dangerous* and figure out <mark>what happens to the person sitting in the driver's seat when the car stops abruptly.</mark>
 
-We are at that same inflection point. LLMs are already embedded in research workflows, writing pipelines, and evaluation processes, often without acknowledgment. Adding a disclosure field and calling it responsible use isn't really a solution to the problem. It's turning a blind eye and avoiding confrontation. What's missing is the harder work: developing norms that go beyond a checkbox, workflows that account for the known limitations, and a culture that treats responsible use as a skill not a disclaimer.
+We're already using LLMs to do research, write papers and evaluate work, often without acknowledging it. Say I tick the box disclosing that I used an LLM for my literature review. What have you learned about which papers I included, which ones I missed and whether I actually read the ones I cited?
+
+By all means, keep the checkbox. I'd also like us to teach people how to check the work.
 
 Every generation of researchers has had to learn new sets of tools, their limitations, and figure out how to use them responsibly. Statistical methods, eye-tracking, crowdsourcing, these did not arrive without their own problems and critique. But, we also didn't abandon them because of that, we developed methods and standards.
 
-The researchers who move this field forward won't be the loudest voices in the Q&A. They'll be the ones quietly studying the blind spots, building better workflows, and asking harder questions than *"but what if it hallucinates?"*
+So the next time somebody asks *"but what if it hallucinates?"*, I'd like to stick around for the follow-up. How would we catch it in this particular study?
 
 These tools are being used. How you end up using them is up to you.
 
@@ -140,21 +142,19 @@ Rather than a checklist, a few questions that have shaped how I think about this
 
 **Frustration is diagnostic.** When something goes wrong, it's worth asking whether it was a bad output or a bad input. It might be both. Blaming the model is how you miss the chance to get better at working with it.
 
-And more broadly: Are you approaching this the way you'd approach any complex tool? Are you investing time in understanding and masteirng it? Or do you expect fluency to come for free and for things to "*just work*"?
+And more broadly: Are you approaching this the way you'd approach any complex tool? Are you investing time in understanding and mastering it? Or do you expect fluency to come for free and for things to "*just work*"?
 
 ---
 
 ### Closing
 
-A few things worth carrying forward.
+Back to the Q&A. Imagine the presenter says they used an LLM to screen papers for a literature review. I'd be curious to know what they gave the model, how they defined relevance and, in particular, <mark>how they checked the papers it excluded.</mark>
 
-You are the <mark>driver</mark>. The model is a tool, yes, powerful, fast, but occasionally overconfident and sometimes wrong. The work is yours and so are the outcomes. Whatever it produces, you're the one who decides what to do with it and you're the one responsible for that decision.
+It's fairly easy to spot a made-up reference if you bother to look it up. Good luck noticing the perfectly relevant paper that never made it onto your list.
 
-<mark>Context is how you steer.</mark> What you put in, how you scope it, how deliberately you manage what the window holds.
+And yes, I realize I could have missed that paper myself. That's precisely why I'd like to know whether using the tool helped us do a <mark>better</mark> job, rather than just get through *more* papers.
 
-The goal isn't to do *more*. It's to do <mark>better</mark>. Use this technology to raise the ceiling on what you're capable of, not to lower the floor on how much thought you bring to it.
-
-And finally, be realistic. These tools have real limitations worth understanding, real strengths worth using, and a trajectory that isn't slowing down. The window fills up together. What you bring to it shapes everything that comes out.
+At the end of the day, it's my name on the literature review.
 
 ---
 
