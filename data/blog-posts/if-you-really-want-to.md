@@ -33,9 +33,9 @@ I would not start there. Before changing the things you know about, you need to 
 
 So, I would begin with an audit. Don't think about removing, migrating, or deleting anything yet. Start by building a map of the digital footprint you already have. There will be many services you forgot existed at all.
 
-So start off by asking:
+The first question is already a bit of a mouthful:
 
-> **What accounts exist, which identities connect them, what data they contain, which ones still matter, and which can I realistically remove?**
+> **What accounts exist, which identities connect them, what data do they contain, which ones still matter, and which can I realistically remove?**
 
 ---
 
@@ -49,7 +49,7 @@ Identifying your goal and scope at this point matters because otherwise this bec
 
 <mark>The goal is not privacy purity. The goal is deliberate control.</mark>
 
-Once I framed the project that way, the next step was obvious: I needed to know what I was actually dealing with.
+Which, in my case, meant answering a question I thought would be fairly straightforward. How many accounts do I actually have?
 
 ---
 
@@ -113,9 +113,9 @@ Open your Google Account and review the third-party connections. Google lets you
 
 Something to note: **unlinking an application from Google is not the same as deleting the account**. If you used Google OAuth to create an account with a service, removing its Google access may only sever the authentication relationship. The service can still have a perfectly valid account containing your name, email address, activity history, uploads, purchases, or whatever else you gave it.
 
-Therefore, treat any results here as another discovery source. Before revoking access, first determine whether you still need the service and whether that is your only login method. If I want to keep the account, I make sure there is another way to authenticate. If I do not want it, I delete the account at the service itself and then remove the Google connection.
+So before you start revoking access, check whether you still need the account and whether Google is your only way in. If I want to keep it, I make sure I can log in another way. If I don't, I delete the account at the service itself and *then* remove the Google connection.
 
-This order saves a surprising amount of pain.
+Otherwise, congratulations, you've managed to remove your own access to the data you were trying to delete.
 
 ---
 
@@ -123,7 +123,7 @@ This order saves a surprising amount of pain.
 
 Finding accounts is only useful if you can turn the findings into decisions. A giant list of 600 domains is not really a strategy; it is just a new source of anxiety (oh yes, I have been there).
 
-So to make it more useful the audit needs a bit of structure. For each service I wanted at least:
+For each service I wanted to know at least the following:
 
 | Field | Question |
 | --- | --- |
@@ -139,7 +139,7 @@ So to make it more useful the audit needs a bit of structure. For each service I
 | Status | Not started, request sent, waiting, deleted, retained |
 | Notes | DPO contacts, deletion URLs, retention explanations, support history |
 
-Once that exists, you can sort by risk, importance, and effort to systematically prune your digital exposure. Randomly deleting whatever account happens to annoy you that afternoon is also a strategy that tends to work. If you do it consistently, at some point you will get through the list.
+Now you can sort the list by risk, importance and how much of your afternoon you're willing to spend on this. Randomly deleting whatever account happens to annoy you that afternoon is also a strategy that tends to work. If you do it consistently, at some point you will get through the list.
 
 My own priority order is roughly: secure the important accounts; delete obvious junk; investigate accounts I cannot access; and only then start migrating services that I actively use.
 
@@ -151,11 +151,11 @@ That might sound backwards for a post about reducing your footprint, but there i
 
 I have started referring to one part of this as **de-MAGA**: reducing dependence on Meta/Microsoft, Amazon, Google, and Apple. Yes, the acronym cheats slightly. Please direct complaints to the acronym department 😅.
 
-You cannot really purge every trace of these companies from existence. Amazon alone sits underneath an enormous amount of web infrastructure through AWS; trying to avoid every indirect dependency is to a given extent impossible.
+And no, I don't think I can avoid every service that runs on AWS. Given how much of the web runs on Amazon's infrastructure, that would be quite the undertaking.
 
 However, looking at your **direct relationships** with these services is much more useful. Check what your exposure is: accounts, identity, storage, communication, operating systems, purchases, behavioural history, and where these companies are the primary party holding your information.
 
-For me, Google is a good example. My Google account had accumulated years of email, authentication relationships, app activity, search behaviour, YouTube history, location-related data, and device information. I did not need to delete Google overnight; it is still ongoing. But the first move was transferring my emails, authentication, photos, and Drive contents away from Google. Then I replaced the browser and search-engine defaults. I turned off unnecessary history and tracking, and over time this gradually turned Google from *the one service* into *one of the services*.
+For me, Google is a good example. My Google account had accumulated years of email, authentication relationships, app activity, search behaviour, YouTube history, location-related data, and device information. I'm still working my way through that list. But the first move was transferring my emails, authentication, photos, and Drive contents away from Google. Then I replaced the browser and search-engine defaults. I turned off unnecessary history and tracking, and over time this gradually turned Google from *the one service* into *one of the services*.
 
 ---
 
@@ -195,7 +195,7 @@ This is my list of **starting points**. Things may change, projects get acquired
 
 ## Self-Hosting Comes Later
 
-Self-hosting is one of the most satisfying parts of this journey because it makes ownership tangible. 
+I quite like self-hosting. The first two things I like about it are also the things that can make it incredibly annoying.
 
 <mark>Your files are on your hardware</mark>.
 
@@ -203,9 +203,11 @@ Self-hosting is one of the most satisfying parts of this journey because it make
 
 <mark>You decide when it updates and, at least in principle, who gets access.</mark>
 
-When you self-host something, you are not removing responsibility; you are moving responsibility from a company onto yourself. Security updates, backups, authentication, storage failures, TLS certificates, remote access, monitoring, and disaster recovery are now your problem.
+Now read those first two lines again, assuming a hard drive just died.
 
-That is why I would **not** begin this journey by self-hosting email, moving every password into a server you configured yesterday, or exposing twenty Docker containers directly to the internet.
+Security updates, backups, authentication, storage failures, TLS certificates, remote access, monitoring and disaster recovery are all your problem now.
+
+That is why I would **not** start by self-hosting email, moving every password into a server you configured yesterday, or exposing twenty Docker containers directly to the internet.
 
 Start small: set up a media server, local DNS blocker, test SearXNG instance, or another replaceable service. Add proper backups. Learn how updates work. Learn what you are exposing to the network. Then you can move on to more.
 
@@ -228,11 +230,11 @@ For EU-based requests (yes, we have the GDPR), this is the practical flow I woul
 5. **Update your table with a status.** Record the date, addresses contacted, ticket number, response, and any retention explanation.
 6. **Track the deadline and escalate deliberately.** Article 12 generally requires a response within one month; a controller can extend this by up to two further months for complex requests, but **should tell you within the first month and explain why**.<sup>[15](#note-15)</sup> If support loops, ask for the privacy team or DPO. If the response remains inadequate, the relevant supervisory authority is the next step.
 
-The GDPR itself was rarely the difficult part for me. The organizational and bureaucratic processes around it are major pain points. Some companies deleted everything within hours. Others took weeks to acknowledge a request, sent me back to broken forms, or required access to an account whose login system no longer worked.
+The GDPR itself was rarely the difficult part for me. Getting through to somebody who could actually delete the account, on the other hand... Some companies deleted everything within hours. Others took weeks to acknowledge a request, sent me back to broken forms, or required access to an account whose login system no longer worked.
 
-It is important to realize that some data has to be kept for legal, tax, fraud, or contractual reasons and when making a request you can ask for the **exact** reasons that certain data needs to be kept on file. You have the right to I ask for clear explanation of **what** remains, **why**, and **for how long**. I can also recommend to use LLMs here. They are great to tackle the annoying part of drafting formal emails, requesting deletion, and referring to parts of the privacy policy and GDPR that apply. Very useful for drafting a concise follow-up, translating a request, or summarizing a long support thread.
+Some data may have to stay on file for legal, tax, fraud prevention or contractual reasons. Fair enough. You can ask for the **exact** reasons. I want to know **what** they're keeping, **why**, and **for how long**.
 
-I also use LLMs here, but only for the administrative drudgery: drafting a concise follow-up, translating a request, or summarising a long support thread. I still decide what to ask for and read every message before it goes out.
+This is one of the places where I actually recommend using an LLM for the administrative work. Draft a deletion request, translate it, summarize a long support thread or write a concise follow-up referring to the relevant parts of the privacy policy and the GDPR. I still decide what to ask for, check the references and read every message before it goes out.
 
 ---
 
@@ -246,7 +248,7 @@ Focus on the relationships where your decisions actually change something.
 
 ## The Goal Is Optionality
 
-After going through this for a while and reflecting on my process and experience, I think optionality is a better measure of digital sovereignty than purity.
+I'm much more interested in how easily I can change my mind than in how many Google services I've managed to remove.
 
 Can I leave this service without losing years of data?
 
@@ -262,9 +264,9 @@ Can I delete an account without thirty-seven emails?
 
 Can I choose convenience today without making that choice irreversible tomorrow?
 
-This wraps up the practical part from the first two posts: **build the map, secure the foundations, reduce the dependencies that no longer make sense, and keep an exit path open for the ones you choose to keep.**
+If you're still wondering where to start, **find out which accounts depend on your primary email address and secure that one first.** Then work your way through the list. Get rid of the dependencies you don't need and make sure you can still leave the services you decide to keep.
 
-I know this is not a perfect stack, but it is the one I use. The intent of the process I followed was to make the defaults a little less default. If you have suggestions, let me know!
+And yes, I did just spend an entire post telling you to question other people's defaults and then gave you a fairly comprehensive list of mine. If you'd do something differently, let me know!
 
 ---
 
