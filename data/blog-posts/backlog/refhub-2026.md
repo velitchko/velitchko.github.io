@@ -14,33 +14,23 @@ featured: true
 
 ## refhub
 
-There's a particular kind of project that lives in the back of your head for years.
+Say you read a paper, go through the related work, open another five papers and, somewhere along the way, figure out that two groups of people have been working on more or less the same problem using completely different terminology.
 
-Not a paper, not a funded research effort with deliverables and a timeline.  
-Just an idea that keeps showing up: *this tool should exist, and nobody seems to be building it*.
+So you add the papers to your reference manager.
 
-For me, that was [refhub.io](https://refhub.io/). A reference management platform that actually respects how researchers think: networks, not lists. Relationships between papers, not just metadata fields. Something that makes your reading feel cumulative instead of disposable.
+Great. Where do you put the part you just figured out?
 
-I knew what it should do.  
-I did not know how long it would take to build it.
+For years I wanted a reference manager where I could work with the relationships between papers as a network, instead of trying to reconstruct them from a list of titles and metadata every time I came back to a topic. I kept thinking *somebody should really build this*.
+
+Well, apparently somebody had a free weekend. That's how I started working on [refhub.io](https://refhub.io/).
 
 ---
 
-Side projects are deceptive.  
-They seem bounded because you control the scope.  
-But scope is not the same as complexity, and complexity compounds in ways that only become clear once you're inside.
+The nice thing about a side project is that you get to decide what's in scope. The problem, in this particular case, is that I got to decide what was in scope.
 
-What started as a weekend prototype turned into a multi-month, multi-system effort.  
-Frontend. Backend. Graph infrastructure. Auth. Exports. Citation parsing. Sharing mechanics. Edge cases that only appear when real users touch the thing.
+A few months into my weekend prototype I was working on the frontend, the backend, the graph infrastructure, authentication, exports, citation parsing, sharing and all the little edge cases you only find out about once somebody other than you uses the thing.
 
-If you look at the [GitHub org](https://github.com/refhub-io) now, there are twelve repositories.  
-A CLI. A browser extension. A serverless backend. An MCP skill. A paper drafter.  
-That is not what I planned.  
-That is what complexity looks like when you keep going.
-
-At some point during the build, I stopped thinking about refhub as a project and started thinking about it as an <mark>environment I needed to manage.</mark>
-
-That shift changed how I approached everything.
+If you look at the [GitHub org](https://github.com/refhub-io) now, there are twelve repositories. A CLI, a browser extension, a serverless backend, an MCP skill, a paper drafter. At some point I had to start treating refhub as an <mark>environment I needed to manage.</mark>
 
 ---
 
@@ -58,31 +48,18 @@ What building refhub actually taught me was this:
 
 ### What "Agentic" Actually Means
 
-The word gets thrown around a lot these days.
+If by *agentic* you mean that I can chain prompts, have an LLM call tools, write files and run code, then yes, I had that working fairly early on.
 
-In most conversations it seems to mean *"AI does things automatically"*. Chained prompts. Multi-step pipelines. LLMs calling tools, writing files, running code. The demos look impressive. The blog posts are enthusiastic.
-
-My experience was more complicated and more interesting.
-
-Agentic development isn't a setting you turn on. It's a practice you develop.  
-The difference between someone who builds effective agentic workflows and someone who doesn't is <mark>not the model they're using.</mark>  
-It's how they think about the work before any prompt is written.
+What took me considerably longer to figure out had very little to do with <mark>which model I was using.</mark>
 
 I started refhub the same way most side projects start: impulsively and without enough planning.  
 The first two weeks were fast. I was generating code, features were appearing, things were running.
 
-Then I hit a wall.
+At one point I had a `refhub-claude` repo and a `refhub-codex` repo (both archived now). If you're wondering why I needed two separate repositories doing overlapping things in slightly different ways, well, I didn't.
 
-Not a technical wall exactly. More of a coherence wall.  
-The codebase had been built by prompts that didn't know about each other.  
-Decisions made in one session conflicted with decisions made in another.  
-The agent had been very productive.  
-What it had produced was <mark>a mess that looked like a system.</mark>
+Decisions made in one session contradicted decisions made in another. Neither session had enough context to pick up on this. There was, however, one person present in both sessions.
 
-The evidence is still in the org history.  
-At one point there was a `refhub-claude` repo and a `refhub-codex` repo, both archived now.  
-Separate repositories doing overlapping things in slightly different ways, built in separate sessions without enough shared context to realize they should have been one thing.  
-Coherence debt, made visible in the repository list.
+I had been very productive. I had managed to build <mark>a mess that looked like a system.</mark>
 
 ---
 
@@ -104,12 +81,11 @@ I was handing it my thinking problem.
 > *"Add sharing functionality."*  
 > *"Figure out the data model for collections."*
 
-These are not tasks. They're areas of work.  
-And handing an area of work to an agent with no constraints, no interface specification, no definition of done, produces exactly what you'd expect: something that might work, in a way that probably won't survive contact with the rest of the system.
+Take *"Add sharing functionality."* Share what exactly? A paper? A collection? The entire vault? Can the other person edit it? What happens if I change my mind and revoke access?
 
-The realization was slow and, honestly, a little embarrassing.  
-I had written about this problem, in this exact voice, for other contexts.  
-Turns out it's much easier to describe than to practice.
+I could get a working implementation without answering any of these questions. The agent would just go ahead and answer them for me. Whether the rest of the system agreed with those answers was a different issue altogether.
+
+And yes, I realize I've written about this exact problem before. Apparently I should also read my own blog.
 
 The architectural split that exists now — frontend in `refhub.io`, backend in `.netlify`, automation in `refhub-cli`, agent surface in `refhub-skill` — didn't come from a plan.  
 It came from finally being honest about what needed to be separated so that each piece could be reasoned about cleanly.  
@@ -126,19 +102,9 @@ At some point I started approaching sessions differently.
 Before writing a single prompt, I would write a brief document. Not a spec, not a detailed PRD. Just: *what is the task, what are the constraints, what does done look like, what must not change.*  
 Four things. Sometimes five sentences, sometimes twenty. But always written before anything else.
 
-This sounds small. It changed everything.
+The output improved. More often than I'd like to admit, though, I got stuck writing the brief. Usually on the part about what must not change. I'd remember a dependency, think of an edge case or realize I was assuming something I hadn't bothered to write down anywhere.
 
-The outputs got better, obviously.  
-But the more interesting effect was on me.  
-<mark>Writing the brief forced me to think.</mark>  
-And thinking before prompting revealed, consistently, that I hadn't understood the task as well as I thought.
-
-There would be an edge case I hadn't considered.  
-A dependency I hadn't named.  
-An assumption baked into my mental model that needed to become explicit before the agent could know about it.
-
-The brief wasn't primarily for the agent.  
-It was for me.
+<mark>Writing the brief forced me to think.</mark> Turns out I needed it at least as much as the agent did.
 
 ---
 
@@ -156,16 +122,13 @@ And all of it followed the same pattern.
 When I handed an agent a vague content brief, I got fluent, confident, generic copy that sounded like every SaaS landing page written in the last three years.  
 When I handed it a specific brief — *here is the user, here is what they've just done, here is the job they're trying to accomplish, here is the tone, here are the things this should not say* — the output was genuinely useful. Sometimes better than what I'd have written myself.<sup>[1](#note-1)</sup>
 
-The pattern held everywhere: code tasks, documentation tasks, copy tasks.  
-Specificity is the input. Quality is what you get in return.
+If I can't explain to somebody what happens when they share a collection, I probably shouldn't be writing the help text for it yet. Or implementing it, for that matter.
 
 ---
 
 ### The Context Problem, Lived In
 
-I wrote about context rot as a concept earlier this year.
-
-Building refhub gave me a more visceral relationship with it.
+I wrote about context rot earlier this year. With refhub I also got to spend quite a bit of time figuring out what I'd forgotten to tell a perfectly fresh session.
 
 Complex features took multiple sessions. Each session accumulated context: architectural decisions made in previous sessions, API choices, naming conventions, edge cases discovered and addressed. When I started a new session without explicitly reconstructing that context, the agent would helpfully undo work I'd already done, reintroduce patterns I'd specifically moved away from, or just be confidently wrong about how the system worked.<sup>[2](#note-2)</sup>
 
@@ -195,7 +158,7 @@ It was because I had developed a set of skills I hadn't had before.
 
 **Iterating deliberately.** Instead of trying to get a perfect output in one shot, I had learned to treat first drafts as exploratory. Use the output to understand the problem better, then revise the brief, then try again.
 
-**Recognizing where judgment was mine.** There are tasks where an agent adds leverage and tasks where its involvement makes things worse. Knowing the difference is something you learn by getting it wrong a few times.
+**Recognizing where judgment was mine.** I can ask an agent to implement the permissions for a shared collection. I'd rather decide who gets to edit my collection myself. It took getting a few of these decisions wrong to figure out where to draw the line.
 
 None of these are things you develop by reading about agentic workflows.  
 They're things you develop by <mark>building something and paying attention to where it breaks.</mark>
@@ -211,45 +174,23 @@ And then it grew a `refhub-paper-drafter` repo: an agent skill for drafting HCI 
 
 The tool built to organize research papers had become something that could help write them.
 
-I don't know if that's an inevitability or just where things happened to land.  
-But it did make me sit with something for a while.  
-The whole premise of building refhub was that researchers need better memory infrastructure — a system that makes your reading feel cumulative, that lets relationships between ideas surface instead of staying buried in folders.  
+Remember those two groups working on the same problem? If I record that relationship in the vault, I don't have to rediscover it when I sit down to write the related work. And since the skill can traverse the vault, <mark>I don't have to explain it all over again to the agent either.</mark>
 
-The paper drafter is the logical conclusion of that premise.  
-If the vault holds your reading, and the skill can traverse the vault, then the skill can bring relevant context into a drafting workflow without you having to reconstruct it manually.  
-<mark>The memory system becomes the context window.</mark>
-
-That's either obvious in retrospect or not obvious at all. I still go back and forth.
+Given how much time I spent maintaining a context document for the codebase, you'd think I'd have made that connection a little earlier.
 
 ---
 
 ### The Part Nobody Talks About
 
-Building with AI assistance is discussed mostly in terms of speed.
+Would it have taken me longer to build refhub on my own? Yes.
 
-That framing is incomplete.
-
-Yes, I built refhub faster than I would have alone.  
-But the more interesting effect was that I built things I would have avoided.
+Would I have built all twelve repositories? I doubt it.
 
 There are parts of a side project that exist in a zone of *"this is probably too hard for the time I have"*. Infrastructure that needs careful thought. Features that require understanding a domain I'm not expert in. Documentation that would take a weekend to write properly.
 
-With effective agentic workflows, some of those barriers moved.  
-Not because the agent did the hard thinking, it didn't, I still had to do that.  
-But because the execution gap between *knowing what to do* and *having it done* shrank.
+If I can explain how a feature works, getting a first draft of the documentation no longer has to eat up the entire weekend. Which means I might actually get around to writing it.
 
-That gap is where a lot of good work dies.  
-The idea exists, the design exists, the will exists, but the time to execute doesn't.
-
-Agentic development doesn't remove the constraint.  
-<mark>It shifts what the constraint actually is.</mark>
-
-The bottleneck is no longer execution.  
-It's clarity.  
-It's the quality of your thinking before you start.  
-It's how well you can describe what you want.
-
-Which is, maybe, where it should have been all along.
+In quite a few cases <mark>the part that took me the longest was figuring out what I wanted in the first place.</mark> I still had to do that myself.
 
 ---
 
@@ -263,9 +204,9 @@ Not a framework. Just habits that stuck.
 
 **Use first drafts to understand the problem.** The output of a first prompt is often most useful as a mirror. It shows you what your brief communicated and what it didn't.
 
-**Know when to stop.** Agentic workflows can feel frictionless until they aren't. If you've iterated three times and the output isn't converging, the brief is wrong. Stop and rewrite it.
+**Know when to stop.** If I've explained the same thing three times and I'm still getting something I don't want, I stop and reread the brief. More often than I'd like, the agent has done exactly what I asked for. Time to rewrite the brief.
 
-**Treat writing and code the same way.** The skills transfer directly. What makes a good code task brief and what makes a good copy brief are structurally identical: constraints, context, interface, done-criteria.
+**Treat writing and code the same way.** Whether it's an API or a paragraph of help text, I want to know who's going to use it, what they're trying to do, what constraints apply and how I'll know if it works.
 
 ---
 
@@ -279,21 +220,16 @@ And occasionally I open the codebase and look at some section I built three mont
 
 It's a different way of working than I had before.
 
-Not faster in every dimension. Not easier.  
-But more capable, in the places that matter.
+Some of those three iterations probably took longer than writing the code myself. Then again, some of that code wouldn't exist at all.
 
 The org README has a section called `// structure_over_vibes`.  
 I wrote it near the end, once I knew what I meant by it.  
 If a concept matters, it should exist explicitly in the model and the API.  
 Not as a convention someone needs to remember. As a real thing.
 
-That applies to code.  
-It applies to prompts.  
-It applies, I think, to most things worth building seriously.
+I'd apply the same reasoning to what I put in a prompt. Otherwise, a few months down the line, somebody gets to figure out why two parts of the same application have completely different ideas about what it means to share a collection.
 
-> *The agent doesn't know what you're building.*  
-> *You do.*  
-> *That's still the whole job.*
+> *And given the size of the development team, I have a pretty good idea who that somebody is.*
 
 ---
 
