@@ -18,7 +18,7 @@ You seem tired. Honestly, I get it. I am <mark>too.</mark>
 ---
 
 Every year deadlines pile up, papers multiply, and somehow we act like we can keep up.  
-Reviewing becomes another item on the todo list — among meetings, proposals, teaching, and whatever else comes up.  
+Reviewing becomes another item on the to-do list — among meetings, proposals, teaching, and whatever else comes up.
 
 We call it **a service**, put it on our resumes, volunteer for it, act as if it were a noble thing we do.  
 
@@ -32,8 +32,8 @@ It's not that every review is bad.
 I’ve received reviews that were thoughtful and constructive and helped me improve my papers.   
 You know, the reviews that make you think about your framing and contribution. 
 
-The reviews that actively help and suggest how you can improve your argumentation.
-The ones that make you think 
+The ones that point out exactly where you lost the reader and suggest how to fix it.
+The ones that make you think:
 
 > *This reviewer really took the time and appreciated my article.*
 
@@ -66,7 +66,7 @@ We hold these venues we review for as the gold standard of quality:
 
 > *"The best papers".*  
 > *"The most rigorous reviews".*  
-> *"The most prestigous venue".*  
+> *"The most prestigious venue".*
 
 But how rigorous can that process be when half of us are already burned out and the rest are just pretending we’re not?
 
@@ -91,7 +91,7 @@ You know the ones:
 > *"Needs more evaluation".*  
 > *"Related work missing".*  
 
-Oh and don't forget *"scalability & generalizability"*.
+Oh, and don't forget *"scalability & generalizability"*.
 
 Yeah, been there.
 
@@ -126,7 +126,7 @@ Imagine if we treated papers like pull requests.
 > No one replies with "Reject".  
 
 They point out what’s broken and how to fix it.  
-The goal isn’t to be destructive, it’s to create something together and <mark>get the good to emerge.</mark>
+I can do something with that feedback. <mark>I know what to fix.</mark>
 
 ---
 Funnily enough, these are the things already described in most reviewer guidelines:<sup>[4](#note-4)</sup>  
@@ -135,12 +135,12 @@ Funnily enough, these are the things already described in most reviewer guidelin
 > *How can I help it get there?*
 
 Now imagine if we actually reviewed papers like that.  
-That was the idea behind *open review*, but for whatever reason we havent quite yet picked that up.<sup>[6](#note-6), [7](#note-7)</sup>
+That was the idea behind *open review*, but for whatever reason we haven't quite picked it up yet.<sup>[6](#note-6), [7](#note-7)</sup>
 
 ---
 
-To me, personally, it kind of feels like that meme, [you know the one](https://programmerhumor.io/memes/lgtm).   
-someone reviewing a pull request on GitHub, leaving five nitpicky comments about a variable’s name but waving through a hundred lines of regex with "LGTM".  
+Then again, there's that meme, [you know the one](https://programmerhumor.io/memes/lgtm).
+Someone reviews a pull request on GitHub, leaves five nitpicky comments about a variable’s name and waves through a hundred lines of regex with "LGTM".
 
 It’s funny, until you realize that’s exactly what happens in paper reviews too.  
 
@@ -164,8 +164,9 @@ But what if we reframed it?
 
 Not as something we *do for* the community, but as something we *do to build* the community.  
 
-What if reviewing was less about gatekeeping and more about **lifting each other up**?  
-About making the work better, the ideas sharper, the conversation richer.
+If I write *"unclear contribution"* in a review, I know what I mean by that (well, hopefully). **How is the author supposed to know?**
+
+Was it unclear what they did? Or did I understand what they did and fail to see how it differs from existing work? I'd write two very different reviews depending on the answer.
 
 We never talk about it as a *skill* — a skill that can be taught, practiced, and improved.
 
@@ -177,8 +178,7 @@ Done quietly, invisibly.
 
 It works, I guess?  
 
-How about if we were more open about this?  
-Identify the problem, discuss potential solutions, and try them out to figure out what works.  
+What if we were a little more open about this? If I'm asking a junior researcher to help me review a paper, the least I can do is sit down with them and go through the review. I'd be curious to see what the two of us picked up on and, more importantly, what we missed.
 
 ---
 
@@ -204,7 +204,7 @@ It’s fine.
 
 The system won’t collapse because you didn’t add one more rushed review to the pile.  
 
-And when you do have time, when you do have space —  come back and review with care.  
+And when you do have time, when you do have space — come back and review with care.<br/>
 Review like someone who wants the paper to succeed.
 
 *I’ll do the same.*
