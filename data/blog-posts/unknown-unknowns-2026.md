@@ -60,17 +60,21 @@ Suppose we're designing and developing a system. At some point we'll probably as
 
 All perfectly reasonable questions to ask when working on an initial design or prototype. I'm particularly interested in the last one, as quite a few of the decisions we make answering it end up determining what we can actually observe.
 
-“If you cannot measure it, you cannot manage it.” You've probably come across this one, often attributed to Peter Drucker (the attribution is unverified). W. Edwards Deming called the underlying assumption “a costly myth.” Some of the most important things going on in an organization are difficult to measure.<sup>[2](#note-2)</sup>
+“If you can't measure it, you can't manage it.”
+
+You've probably come across this one. Robert S. Kaplan and David P. Norton quote it at the very beginning of Chapter 2 of _The Balanced Scorecard_.<sup>[2](#note-2)</sup>
+
+W. Edwards Deming had a slightly different take. He called that very assumption “a costly myth.”<sup>[3](#note-3)</sup> Some of the most important things going on in an organization are difficult to measure.
 
 Take a dashboard showing how long it takes people to complete a task. We'd like to make their work easier. Time to completion is relatively easy to measure, visualize and report on, so we use it as a proxy.
 
-Let's say we show the average completion time. Averaging is a way of aggregating observations.<sup>[3](#note-3)</sup> Which observations do we actually have, though?
+Let's say we show the average completion time. Averaging is a way of aggregating observations.<sup>[4](#note-4)</sup> Which observations do we actually have, though?
 
 Now suppose the people who take the longest to complete the task get frustrated and give up halfway through. If we only record completion times, the average can go down.
 
 Great, we're getting faster.
 
-Once we make that number the target, we can spend quite a bit of effort optimizing it and have very little to show for it as far as the people doing the work are concerned.<sup>[4](#note-4)</sup>
+Once we make that number the target, we can spend quite a bit of effort optimizing it and have very little to show for it as far as the people doing the work are concerned.<sup>[5](#note-5)</sup>
 
 And that's assuming we got to observe the work to begin with. Did we see what people have to do to comply with formal or legal requirements? What about the informal arrangements they've made to get things done? Did the people most affected by our system have any say in what we decided to build?
 
@@ -137,7 +141,7 @@ Before we discard an interaction as noise, I'd like to know whether the person w
 
 Some of these questions got me interested in counterfactual reasoning (and what-if analysis). Going back to our dashboard, there are two slightly different questions I'd like to ask.
 
-> A counterfactual asks what might have happened under a different condition.<sup>[5](#note-5)</sup>  
+> A counterfactual asks what might have happened under a different condition.<sup>[6](#note-6)</sup><br />
 > A what-if analysis asks how the result changes when an assumption or input changes.
 
 Would the same person have completed the task had we given them the previous version of the interface?
@@ -156,7 +160,7 @@ What I like about doing this is how quickly you start questioning why you did th
 - measure another outcome?
 - treat an apparently irrelevant variable as relevant?
 
-I'm not suggesting we spend the rest of our lives running every conceivable analysis. I'd like to know if our conclusion depends on a perfectly reasonable choice we made early on and subsequently forgot about.<sup>[6](#note-6)</sup>
+I'm not suggesting we spend the rest of our lives running every conceivable analysis. I'd like to know if our conclusion depends on a perfectly reasonable choice we made early on and subsequently forgot about.<sup>[7](#note-7)</sup>
 
 > When we talk about robustness, we often ask how much noise we can introduce before the result changes. How much can we change the question?
 
@@ -241,30 +245,36 @@ Below is a list of references so you can scan everything in one place.
     Extended: The well-known distinction between known and unknown unknowns. This post uses the idea specifically in relation to requirements and problem framing.
   </li>
   <li id="note-2">
+    <strong>The Balanced Scorecard: Translating Strategy into Action</strong><br />
+    Robert S. Kaplan and David P. Norton, 1996, Harvard Business School Press, p. 21.<br />
+    <a href="https://books.google.com/books?id=mRHC5kHXczEC&amp;pg=PA21" target="_blank" rel="noopener noreferrer">Chapter 2, “Why Does Business Need a Balanced Scorecard?”</a><br />
+    Extended: Kaplan and Norton quote the saying before discussing how measurement systems influence behavior. They don’t identify who coined it.
+  </li>
+  <li id="note-3">
     <strong>Myth: If You Can’t Measure It, You Can’t Manage It</strong><br />
     John Hunter, 2015, The W. Edwards Deming Institute.<br />
     <a href="https://deming.org/myth-if-you-cant-measure-it-you-cant-manage-it/" target="_blank" rel="noopener noreferrer">The W. Edwards Deming Institute</a><br />
-    Extended: Quotes W. Edwards Deming’s rejection of the premise as “a costly myth.” The attribution of the original saying to Peter Drucker remains unverified.
+    Extended: Quotes W. Edwards Deming’s rejection of the premise as “a costly myth.”
   </li>
-  <li id="note-3">
+  <li id="note-4">
     <strong>The Seven Pillars of Statistical Wisdom</strong><br />
     Stephen M. Stigler, 2016, Harvard University Press.<br />
     <a href="https://books.google.com/books?vid=ISBN9780674088917" target="_blank" rel="noopener noreferrer">Google Books</a><br />
     Extended: Stigler uses averaging to illustrate aggregation. The dashboard example asks which observations go into that average.
   </li>
-  <li id="note-4">
+  <li id="note-5">
     <strong>The Tyranny of Metrics</strong><br />
     Jerry Z. Muller, 2018, Princeton University Press.<br />
     <a href="https://press.princeton.edu/books/hardcover/9780691174952/the-tyranny-of-metrics" target="_blank" rel="noopener noreferrer">Princeton University Press</a><br />
     Extended: Develops the idea of “metric fixation”: treating a measurable proxy as the goal itself, which can distort organizational priorities and behavior.
   </li>
-  <li id="note-5">
+  <li id="note-6">
     <strong>Causality: Models, Reasoning, and Inference</strong><br />
     Judea Pearl, 2009, 2nd edition, Cambridge University Press.<br />
     <a href="https://bayes.cs.ucla.edu/BOOK-2K/" target="_blank" rel="noopener noreferrer">Author’s book page at UCLA</a><br />
     Extended: Explains how counterfactual reasoning addresses what would have happened under different conditions.
   </li>
-  <li id="note-6">
+  <li id="note-7">
     <strong>Increasing Transparency Through a Multiverse Analysis</strong><br />
     Steegen, T., Tuerlinckx, F., Gelman, A., and Vanpaemel, W., 2016, Perspectives on Psychological Science, 11(5), 702–712.<br />
     <a href="https://doi.org/10.1177/1745691616658637" target="_blank" rel="noopener noreferrer">doi.org/10.1177/1745691616658637</a><br />
