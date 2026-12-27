@@ -20,7 +20,7 @@ So you add the papers to your reference manager.
 
 Great. Where do you put the part you just figured out?
 
-For years I wanted a reference manager where I could work with the relationships between papers as a network, instead of trying to reconstruct them from a list of titles and metadata every time I came back to a topic. I kept thinking *somebody should really build this*.
+For years I wanted a reference manager where I could work with the relationships between papers as a network, instead of trying to reconstruct them from a list of titles and metadata every time I came back to a topic. I kept thinking _somebody should really build this_.
 
 Well, apparently somebody had a free weekend. That's how I started working on [refhub.io](https://refhub.io/).
 
@@ -30,7 +30,7 @@ The nice thing about a side project is that you get to decide what's in scope. T
 
 A few months into my weekend prototype I was working on the frontend, the backend, the graph infrastructure, authentication, exports, citation parsing, sharing and all the little edge cases you only find out about once somebody other than you uses the thing.
 
-If you look at the [GitHub org](https://github.com/refhub-io) now, there are twelve repositories. A CLI, a browser extension, a serverless backend, an MCP skill, a paper drafter. At some point I had to start treating refhub as an <mark>environment I needed to manage.</mark>
+If you look at the [GitHub org](https://github.com/refhub-io) now, there are eleven repositories. A CLI, a browser extension, a serverless backend, agent skills, and more. At some point I had to start treating refhub as an <mark>environment I needed to manage.</mark>
 
 ---
 
@@ -38,24 +38,24 @@ I've been writing about AI-assisted work for a while now.
 Thinking about human-AI collaboration, context windows, hallucinations, the gap between how people think these tools work and how they actually do.
 
 But there's a difference between writing about something and building something with it.  
-Between describing a phenomenon and being inside it for six months.
+Between describing a phenomenon and being inside it for a year.
 
 What building refhub actually taught me was this:
 
-> *Agentic workflows are not about automation. They're about delegation, and delegation is a skill.*
+> _Agentic workflows are not about automation. They're about delegation, and delegation is a skill._
 
 ---
 
 ### What "Agentic" Actually Means
 
-If by *agentic* you mean that I can chain prompts, have an LLM call tools, write files and run code, then yes, I had that working fairly early on.
+If by _agentic_ you mean that I can chain prompts, have an LLM call tools, write files and run code, then yes, I had that working fairly early on.
 
 What took me considerably longer to figure out had very little to do with <mark>which model I was using.</mark>
 
 I started refhub the same way most side projects start: impulsively and without enough planning.  
 The first two weeks were fast. I was generating code, features were appearing, things were running.
 
-At one point I had a `refhub-claude` repo and a `refhub-codex` repo (both archived now). If you're wondering why I needed two separate repositories doing overlapping things in slightly different ways, well, I didn't.
+At one point I had a `refhub-claude` repo and a `refhub-codex` repo (both gone now). If you're wondering why I needed two separate repositories doing overlapping things in slightly different ways, well, I didn't.
 
 Decisions made in one session contradicted decisions made in another. Neither session had enough context to pick up on this. There was, however, one person present in both sessions.
 
@@ -77,11 +77,11 @@ The agent is very capable and very literal and will execute exactly what you des
 Early in the build, I wasn't giving it the right things to do.  
 I was handing it my thinking problem.
 
-> *"Build a citation graph component."*  
-> *"Add sharing functionality."*  
-> *"Figure out the data model for collections."*
+> _"Build a citation graph component."_  
+> _"Add sharing functionality."_  
+> _"Figure out the data model for collections."_
 
-Take *"Add sharing functionality."* Share what exactly? A paper? A collection? The entire vault? Can the other person edit it? What happens if I change my mind and revoke access?
+Take _"Add sharing functionality."_ Share what exactly? A paper? A collection? The entire vault? Can the other person edit it? What happens if I change my mind and revoke access?
 
 I could get a working implementation without answering any of these questions. The agent would just go ahead and answer them for me. Whether the rest of the system agreed with those answers was a different issue altogether.
 
@@ -99,7 +99,7 @@ It's a lesson <mark>extracted from six months of the alternative.</mark>
 
 At some point I started approaching sessions differently.
 
-Before writing a single prompt, I would write a brief document. Not a spec, not a detailed PRD. Just: *what is the task, what are the constraints, what does done look like, what must not change.*  
+Before writing a single prompt, I would write a brief document. Not a spec, not a detailed PRD. Just: _what is the task, what are the constraints, what does done look like, what must not change, and how the agent should validate the result._  
 Four things. Sometimes five sentences, sometimes twenty. But always written before anything else.
 
 The output improved. More often than I'd like to admit, though, I got stuck writing the brief. Usually on the part about what must not change. I'd remember a dependency, think of an edge case or realize I was assuming something I hadn't bothered to write down anywhere.
@@ -117,10 +117,10 @@ Building refhub required writing code, yes. But it also required writing documen
 All of it.
 
 And all of it followed the same pattern.  
-<mark>Garbage in, garbage out</mark> applies as much to prose as it does to code.  
+<mark>Garbage in, garbage out</mark> applies as much to prose as it does to code.
 
 When I handed an agent a vague content brief, I got fluent, confident, generic copy that sounded like every SaaS landing page written in the last three years.  
-When I handed it a specific brief — *here is the user, here is what they've just done, here is the job they're trying to accomplish, here is the tone, here are the things this should not say* — the output was genuinely useful. Sometimes better than what I'd have written myself.<sup>[1](#note-1)</sup>
+When I handed it a specific brief — _here is the user, here is what they've just done, here is the job they're trying to accomplish, here is the tone, here are the things this should not say_ — the output was genuinely useful. Sometimes better than what I'd have written myself.<sup>[1](#note-1)</sup>
 
 If I can't explain to somebody what happens when they share a collection, I probably shouldn't be writing the help text for it yet. Or implementing it, for that matter.
 
@@ -170,7 +170,7 @@ They're things you develop by <mark>building something and paying attention to w
 Somewhere in the later months of the build, something happened that I'm still not entirely sure how to describe.
 
 Refhub grew a `refhub-skill` repo: an MCP skill that lets agents operate the API and CLI directly.  
-And then it grew a `refhub-paper-drafter` repo: an agent skill for drafting HCI and visualization research papers *from a refhub vault*.
+And then it grew a `refhub-paper-drafter` repo: an agent skill for drafting HCI and visualization research papers _from a refhub vault_.
 
 The tool built to organize research papers had become something that could help write them.
 
@@ -186,7 +186,7 @@ Would it have taken me longer to build refhub on my own? Yes.
 
 Would I have built all twelve repositories? I doubt it.
 
-There are parts of a side project that exist in a zone of *"this is probably too hard for the time I have"*. Infrastructure that needs careful thought. Features that require understanding a domain I'm not expert in. Documentation that would take a weekend to write properly.
+There are parts of a side project that exist in a zone of _"this is probably too hard for the time I have"_. Infrastructure that needs careful thought. Features that require understanding a domain I'm not expert in. Documentation that would take a weekend to write properly.
 
 If I can explain how a feature works, getting a first draft of the documentation no longer has to eat up the entire weekend. Which means I might actually get around to writing it.
 
@@ -229,7 +229,7 @@ Not as a convention someone needs to remember. As a real thing.
 
 I'd apply the same reasoning to what I put in a prompt. Otherwise, a few months down the line, somebody gets to figure out why two parts of the same application have completely different ideas about what it means to share a collection.
 
-> *And given the size of the development team, I have a pretty good idea who that somebody is.*
+> _And given the size of the development team, I have a pretty good idea who that somebody is._
 
 ---
 
